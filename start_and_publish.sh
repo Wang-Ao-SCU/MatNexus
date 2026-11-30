@@ -44,7 +44,7 @@ stop_all_cloudflared() {
 
 start_streamlit() {
   echo "INTERNAL_STATUS=STARTING"
-  setsid bash -lc "
+  nohup setsid bash -lc "
     cd '$CHAPTER_DIR'
     PYTHONPATH=.:conditional_formula_diffusion:unsupervised_autocg_formula:auto_pu_mlp \
       exec streamlit run conditional_formula_diffusion/ui_hotpot_app.py \
@@ -59,7 +59,7 @@ start_streamlit() {
 start_cloudflared() {
   [ -x "$CLOUDFLARED" ] || { echo "EXTERNAL_STATUS=FAILED_CLOUDFLARED_MISSING"; exit 1; }
   : > "$LOG_DIR/cloudflared.log"
-  setsid "$CLOUDFLARED" tunnel --url http://127.0.0.1:8501 --protocol http2 --no-autoupdate \
+  nohup setsid "$CLOUDFLARED" tunnel --url http://127.0.0.1:8501 --protocol http2 --no-autoupdate \
     >"$LOG_DIR/cloudflared.log" 2>&1 < /dev/null &
   echo $! > "$LOG_DIR/cloudflared.pid"
 }
