@@ -1,0 +1,15 @@
+[Unit]
+Description=MatNexus Streamlit, Cloudflare Tunnel and publication supervisor
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/media/wang/58AFBE741F4D5555/第四章/matnexus_public_page
+ExecStart=/media/wang/58AFBE741F4D5555/第四章/matnexus_public_page/matnexus_supervisor.sh
+Restart=always
+RestartSec=10
+KillMode=control-group
+
+[Install]
+WantedBy=default.target

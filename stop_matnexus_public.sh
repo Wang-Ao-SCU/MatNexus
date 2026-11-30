@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 BASE_DIR="$(cd "$(dirname "$0")" && pwd)"
+systemctl --user stop matnexus-supervisor.service >/dev/null 2>&1 || true
 for name in watchdog cloudflared streamlit; do
   pid_file="$BASE_DIR/logs/$name.pid"
   if [ -f "$pid_file" ]; then
