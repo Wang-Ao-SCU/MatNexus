@@ -23,14 +23,20 @@
   </main>
   <script>
     const sources = [
-      "https://raw.githubusercontent.com/Wang-Ao-SCU/MatNexus/main/status.json",
-      `./status.json?ts=${Date.now()}`
+      `./status.json?ts=${Date.now()}`,
+      "https://raw.githubusercontent.com/Wang-Ao-SCU/MatNexus/main/status.json"
     ];
 
     async function openMatNexus() {
       for (const source of sources) {
         try {
-          const response = await fetch(source, { cache: "no-store" });
+          const controller = new AbortController();
+          const timer = setTimeout(() => controller.abort(), 5000);
+          const response = await fetch(source, {
+            cache: "no-store",
+            signal: controller.signal
+          });
+          clearTimeout(timer);
           if (!response.ok) continue;
           const status = await response.json();
           const target = new URL(status.current_url);
