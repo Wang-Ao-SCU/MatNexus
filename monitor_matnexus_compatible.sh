@@ -52,7 +52,8 @@ repair() {
   log "REPAIR=START"
   systemctl --user stop matnexus-runtime-cloudflared.service \
     matnexus-runtime-streamlit.service >/dev/null 2>&1 || true
-  bash "$BASE_DIR/stop_matnexus_public.sh" >>"$LOG_FILE" 2>&1 || true
+  MATNEXUS_KEEP_COMPAT_MONITOR=1 \
+    bash "$BASE_DIR/stop_matnexus_public.sh" >>"$LOG_FILE" 2>&1 || true
   if env -u HTTP_PROXY -u HTTPS_PROXY -u ALL_PROXY \
     -u http_proxy -u https_proxy -u all_proxy \
     bash "$BASE_DIR/start_and_publish.sh" >>"$LOG_FILE" 2>&1; then

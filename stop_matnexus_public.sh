@@ -21,4 +21,6 @@ fi
 
 pkill -f "cloudflared tunnel --url http://127.0.0.1:8501" >/dev/null 2>&1 || true
 pkill -f "watch_matnexus_public.sh" >/dev/null 2>&1 || true
-pkill -f "monitor_matnexus_compatible.sh" >/dev/null 2>&1 || true
+if [ "${MATNEXUS_KEEP_COMPAT_MONITOR:-0}" != "1" ]; then
+  pkill -f "monitor_matnexus_compatible.sh" >/dev/null 2>&1 || true
+fi
