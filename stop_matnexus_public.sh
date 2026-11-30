@@ -1,7 +1,11 @@
 #!/usr/bin/env bash
 set -euo pipefail
 BASE_DIR="$(cd "$(dirname "$0")" && pwd)"
-for name in watchdog cloudflared streamlit; do
+names="watchdog hourly_monitor permanent_monitor cloudflared streamlit"
+if [ "${MATNEXUS_KEEP_MONITORS:-0}" = "1" ]; then
+  names="cloudflared streamlit"
+fi
+for name in $names; do
   pid_file="$BASE_DIR/logs/$name.pid"
   if [ -f "$pid_file" ]; then
     pid="$(cat "$pid_file")"
@@ -20,4 +24,8 @@ if command -v lsof >/dev/null 2>&1; then
 fi
 
 pkill -f "cloudflared tunnel --url http://127.0.0.1:8501" >/dev/null 2>&1 || true
-pkill -f "watch_matnexus_public.sh" >/dev/null 2>&1 || true
+if [ "${MATNEXUS_KEEP_MONITORS:-0}" != "1" ]; then
+  pkill -f "watch_matnexus_public.sh" >/dev/null 2>&1 || true
+  pkill -f "monitor_matnexus_hourly.sh" >/dev/null 2>&1 || true
+  pkill -f "monitor_matnexus_permanent.sh" >/dev/null 2>&1 || true
+fi
