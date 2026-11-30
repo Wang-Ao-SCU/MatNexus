@@ -11,7 +11,7 @@ from pathlib import Path
 
 URL_RE = re.compile(r"https://[-a-zA-Z0-9]+(?:\.[-a-zA-Z0-9]+)*\.trycloudflare\.com")
 CONTACT = "wangao@163.com"
-PERMANENT_LAUNCH_URL = "https://matnexus.wangaoscu.workers.dev"
+PERMANENT_LAUNCH_URL = "https://wang-ao-scu.github.io/MatNexus/launch.html"
 
 
 def render_html(url: str, updated_at: str) -> str:

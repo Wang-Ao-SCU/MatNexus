@@ -59,7 +59,9 @@ start_streamlit() {
 start_cloudflared() {
   [ -x "$CLOUDFLARED" ] || { echo "EXTERNAL_STATUS=FAILED_CLOUDFLARED_MISSING"; exit 1; }
   : > "$LOG_DIR/cloudflared.log"
-  setsid "$CLOUDFLARED" tunnel --url http://127.0.0.1:8501 --protocol http2 --no-autoupdate \
+  setsid env -u HTTP_PROXY -u HTTPS_PROXY -u ALL_PROXY \
+    -u http_proxy -u https_proxy -u all_proxy \
+    "$CLOUDFLARED" tunnel --url http://127.0.0.1:8501 --protocol http2 --no-autoupdate \
     >"$LOG_DIR/cloudflared.log" 2>&1 < /dev/null &
   echo $! > "$LOG_DIR/cloudflared.pid"
 }
